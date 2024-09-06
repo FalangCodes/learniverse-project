@@ -3,6 +3,8 @@ nav{
     display: block;
     background: rgb(106, 182, 207);
     padding: 4vh;
+    position: fixed;
+    width: 100%;
 }
 
 nav a{
@@ -52,7 +54,7 @@ button {
     transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     border-radius: 0.5px;
     font-size: 0.7em;
-    margin-left: 5px;
+    margin-left: 15px;
     float: right;
 }
 
@@ -87,7 +89,6 @@ footer{
     text-align: center;
     color: white;
     bottom: 0;
-    width: 100%;
     display: flex;
     justify-content: space-between;
 
