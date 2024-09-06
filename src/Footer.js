@@ -10,35 +10,26 @@ function Footer(){
                     <li><a href ="#">Privacy Policy</a></li>
                     <li><a href ="#">Terms and Conditions</a></li>
                     <li><a href ="#">About Us</a></li>
-
-               </ul>
-               
+               </ul>       
             </div>
             
             <div className='center'>
-
-            <ul>
-                <li><a href ="#">Contact Us</a> </li>
-                <li><a href ="#">Privacy Policy</a></li>
-                <li> <a href ="#">Terms and Conditions</a> </li>
-                <li><a href ="#">About Us</a></li>
-
-            </ul>
-                
+                <ul>
+                    <li><a href ="#">Contact Us</a> </li>
+                    <li><a href ="#">Privacy Policy</a></li>
+                    <li> <a href ="#">Terms and Conditions</a> </li>
+                    <li><a href ="#">About Us</a></li>
+                </ul> 
             </div>
 
             <div className='right'>
-
-            <ul>
-                 <li><a href ="#">Contact Us</a> </li>
-                 <li><a href ="#">Privacy Policy</a></li>
-                <li> <a href ="#">Terms and Conditions</a> </li>
-                <li><a href ="#">About Us</a></li>
-
-            </ul>
-    
-</div>
-
+                <ul>
+                    <li><a href ="#">Contact Us</a> </li>
+                    <li><a href ="#">Privacy Policy</a></li>
+                    <li> <a href ="#">Terms and Conditions</a> </li>
+                    <li><a href ="#">About Us</a></li>
+                </ul>
+            </div>
         </footer>
     )
 }
