@@ -8,6 +8,7 @@ function Hack(){
        <div class = "header">
 
        <nav class = "navbar">
+            <h1>Learniverse</h1>
 
         
         <a href ="#">Home<span></span></a>

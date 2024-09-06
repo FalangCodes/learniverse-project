@@ -86,7 +86,6 @@ footer{
     padding: 10px;
     text-align: center;
     color: white;
-    position: fixed;
     bottom: 0;
     width: 100%;
     display: flex;
@@ -158,4 +157,22 @@ footer .right li{
     font-size: 24px;
     margin-bottom: 20px;
     text-align: center;
+  }
+
+  .navbar h1{
+    text-align: left;
+    font-size: 2em;
+    margin-left: 20px;
+    color: white;
+    transition: color 0.3s ease-in-out;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    left: 20px;
+    top: -10px;
+    z-index: 100;
+    cursor: pointer;
+
+   
+
   }

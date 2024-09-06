@@ -7,8 +7,8 @@ function App() {
   return (
     <div >
       <Hack />
-      <Footer />
       <Home />
+      <Footer />
     </div>
   );
 }
