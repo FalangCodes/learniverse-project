@@ -6,8 +6,6 @@ function Footer(){
         <footer>
             <div className='left'>
                <ul>
-                    <li><a href ="#">Contact Us</a></li>
-                    <li><a href ="#">Privacy Policy</a></li>
                     <li><a href ="#">Terms and Conditions</a></li>
                     <li><a href ="#">About Us</a></li>
                </ul>       
@@ -15,8 +13,6 @@ function Footer(){
             
             <div className='center'>
                 <ul>
-                    <li><a href ="#">Contact Us</a> </li>
-                    <li><a href ="#">Privacy Policy</a></li>
                     <li> <a href ="#">Terms and Conditions</a> </li>
                     <li><a href ="#">About Us</a></li>
                 </ul> 
@@ -24,8 +20,6 @@ function Footer(){
 
             <div className='right'>
                 <ul>
-                    <li><a href ="#">Contact Us</a> </li>
-                    <li><a href ="#">Privacy Policy</a></li>
                     <li> <a href ="#">Terms and Conditions</a> </li>
                     <li><a href ="#">About Us</a></li>
                 </ul>
