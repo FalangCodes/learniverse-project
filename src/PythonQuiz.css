@@ -1,0 +1,77 @@
+/* PythonQuiz.css */
+
+/* Scoped container styling */
+.quiz-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    max-width: 800px;
+    text-align: left;
+    margin: 50px auto; /* Center and provide margin around the quiz */
+    background-color: rgb(106, 182, 207);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Scoped question styling */
+  .quiz-container .question {
+    margin-bottom: 15px;
+  }
+  
+  /* Scoped button styling */
+  .quiz-container button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  .quiz-container button:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Scoped result styling */
+  .quiz-container #result {
+    margin-top: 20px;
+    font-size: 1.2em;
+    text-align: center;
+  }
+  
+  /* Animation styles for the result */
+  .quiz-container #result.win {
+    color: green;
+    animation: winAnimation 2s ease-in-out;
+  }
+  
+  @keyframes winAnimation {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1.2); opacity: 1; }
+  }
+  
+  .quiz-container #result.fail {
+    color: red;
+    animation: failShake 0.5s infinite;
+  }
+  
+  @keyframes failShake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+  
+  /* Scoped header styling */
+  .quiz-container h1 {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  

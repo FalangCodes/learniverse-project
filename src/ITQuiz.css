@@ -1,0 +1,39 @@
+/* ITQuiz.css */
+.quiz-container {
+    background-color: #fff;
+    border: 2px solid #00acc1;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    width: 50%;
+    margin: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .quiz-question {
+    margin-bottom: 20px;
+  }
+  
+  .quiz-answers button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background-color: #00acc1;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .quiz-answers button:hover {
+    background-color: #00838f;
+  }
+  
+  .quiz-timer, .quiz-result {
+    margin-top: 15px;
+    font-size: 1.2em;
+  }
+  

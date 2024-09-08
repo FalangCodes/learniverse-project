@@ -9,7 +9,7 @@ function Header() {
         <h1>Learniverse</h1>
         <Link to="/home">Home<span></span></Link>
         <Link to="/about">About<span></span></Link>
-        <Link to="/services">Services<span></span></Link>
+        <Link to="/games">Games<span></span></Link>
         <Link to="/Learn">Learn<span></span></Link>
         
         {/* Use Link components to route to the Signup and Login pages */}

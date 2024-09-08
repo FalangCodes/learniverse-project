@@ -17,16 +17,13 @@ function Footer(){
             <div className='center'>
                 <ul>
                     <li> <a href ="#">&copy; 2024 Learniverse</a> </li>
-                   
+                    <li> <a href ="https://www.instagram.com/geekulchaspu?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">&copy; geekulchaspu</a> </li>
+                    <li> <a href ="#">&copy; 2024 Learniverse</a> </li>
+                    <li> <a href ="#">&copy; 2024 Learniverse</a> </li>
                 </ul> 
             </div>
 
-            <div className='right'>
-                <ul>
-                    
-                    <li><a href ="#">Contact Us</a></li>
-                </ul>
-            </div>
+        
         </footer>
     )
 }

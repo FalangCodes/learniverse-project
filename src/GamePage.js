@@ -1,30 +1,32 @@
 import React from "react";
-import './InsideCourse.css'; // Import the CSS file
-import Header from "./Header"; // Ensure correct import
-import { Link } from "react-router-dom"; // Import Link for navigation
+import './GamePage.css'; // Updated to match the component's name
+import Header from "./Header";
+import { Link } from 'react-router-dom';
+import Footer from "./Footer";
 
 function GamePage() {
     return (
         <div>
             <Header />
-            <div className="body-container">
-                <br/><br/>
-                <h2>What would you like to learn?</h2>
-                <br/><br/>
-                <div className="courses-grid">
+            <br/><br/><br/><br/><br/>
+            <div className="game-container">
+                <div className="game-grid">
                     {/* Clickable frames */}
-                    <Link to="/information-technology" className="course-card">
-                        Information Technology
+                    <Link to="/g-hangman" className="game-card">
+                        Hangman
                     </Link>
-                    <Link to="/data-sciences" className="course-card">
-                        Data Sciences
+                    <Link to="/g-itgame" className="game-card">
+                        IT Quiz
+                    </Link>  
+                    <Link to="/g-python" className="game-card">
+                        Quiz
+                    </Link>    
+                    <Link to="/g-matching-game" className="game-card">
+                        Matching Game
                     </Link>
-                    <Link to="/python" className="course-card">
-                        Python
-                    </Link>
-                    
                 </div>
             </div>
+            <Footer/>
         </div>
     );
 }

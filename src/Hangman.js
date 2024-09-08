@@ -1,6 +1,5 @@
-// src/GAMES/Hangman/Hangman.js
 import React, { useState, useEffect } from 'react';
-import './Hangman.css';
+import './Hangman.css'; // Import the CSS file
 
 const Hangman = () => {
   // Define words and hints arrays
@@ -56,21 +55,21 @@ const Hangman = () => {
   };
 
   return (
-    <div id="game-container">
-      <h1>Hangman</h1>
-      <div id="word">{guessedLetters.join(" ")}</div>
-      <div id="letters">
+    <div className="hangman-container">
+      <h1 className="hangman-title">Hangman</h1>
+      <div className="hangman-word">{guessedLetters.join(" ")}</div>
+      <div className="hangman-letters">
         {remainingLetters.map(letter => (
           <span
             key={letter}
-            className="letter"
+            className="hangman-letter"
             onClick={() => guessLetter(letter)}
           >
             {letter}
           </span>
         ))}
       </div>
-      <div id="hint">Hint: {hint}</div>
+      <div className="hangman-hint">Hint: {hint}</div>
     </div>
   );
 };

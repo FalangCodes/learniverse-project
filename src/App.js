@@ -12,6 +12,11 @@ import Entrepreneurship from  './modules/Entrepreneurship'
 import MachineLearning from  './modules/MachineLearning'
 import Python from  './modules/Python'
 import IT from  './modules/IT'
+import Hangman from './Hangman'
+import GamePage from './GamePage'
+import ITQuiz from './ITQuiz'
+import PythonQuiz from './PythonQuiz'
+import MatchingGame from './MatchingGame'
 
 
 function App() {
@@ -24,14 +29,18 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/learn" element={<InsideCourse />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<About />} />
+        <Route path="/games" element={<GamePage />} />
         <Route path="/information-technology" element={<IT />} />
         <Route path="/data-sciences" element={<DataScience />} />
         <Route path="/entrepreneurship" element={<Entrepreneurship />} />
         <Route path="/machine-learning" element={<MachineLearning />} />
         <Route path="/python" element={<Python />} />
         <Route path="/java" element={<Java />} />
-        
+        <Route path="/games" element={<GamePage />} />
+        <Route path="/g-hangman" element={<Hangman />} />  
+        <Route path="/g-itgame" element={<ITQuiz />} />  
+        <Route path="/g-python" element={<PythonQuiz />} /> 
+        <Route path="/g-matching-game" element={<MatchingGame />} /> 
       </Routes>
     </Router>
   );

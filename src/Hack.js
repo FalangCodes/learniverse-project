@@ -9,7 +9,7 @@ function Hack() {
         <h1>Learniverse</h1>
         <Link to="/home" style={{ textDecoration: 'none' }}>Home<span></span></Link>
         <Link to="/about" style={{ textDecoration: 'none' }}>About<span></span></Link>
-        <Link to="/services" style={{ textDecoration: 'none' }}>Services<span></span></Link>
+        <Link to="/games" style={{ textDecoration: 'none' }}>Games<span></span></Link>
         <Link to="/learn" style={{ textDecoration: 'none' }}>Learn<span></span></Link>
         
         {/* Use Link components to route to the Signup and Login pages */}
