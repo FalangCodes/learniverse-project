@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matching Terms</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa; /* Light aqua background */
+            color: #000; /* Black text */
+        }
+        
+        #matching-game {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 50px;
+        }
+        
+        .terms, .definitions {
+            width: 40%;
+        }
+        
+        .terms p, .definitions p {
+            background-color: #ffffff; /* White background */
+            border: 2px solid #00acc1; /* Aqua border */
+            padding: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .terms p {
+            text-align: center;
+        }
+        
+        .definitions p {
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="matching-game">
+        <div class="terms">
+            <p draggable="true" ondragstart="drag(event)" id="term1">Firewall</p>
+            <p draggable="true" ondragstart="drag(event)" id="term2">Algorithm</p>
+            <p draggable="true" ondragstart="drag(event)" id="term3">Cache</p>
+        </div>
+        <div class="definitions">
+            <p id="def1" ondrop="drop(event)" ondragover="allowDrop(event)">Protects network</p>
+            <p id="def2" ondrop="drop(event)" ondragover="allowDrop(event)">Set of rules for calculations</p>
+            <p id="def3" ondrop="drop(event)" ondragover="allowDrop(event)">Temporary storage for fast data access</p>
+        </div>
+        <p id="result"></p>
+    </div>
+    <script>
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+    
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+    
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            ev.target.appendChild(document.getElementById(data));
+    
+            checkMatch(ev.target.id, data);
+        }
+    
+        function checkMatch(defId, termId) {
+            var correctMatches = {
+                "def1": "term1",  // Firewall -> Protects network
+                "def2": "term2",  // Algorithm -> Set of rules for calculations
+                "def3": "term3"   // Cache -> Temporary storage for fast data access
+            };
+    
+            if (correctMatches[defId] === termId) {
+                document.getElementById("result").textContent = "Correct match!";
+            } else {
+                document.getElementById("result").textContent = "Wrong match, try again!";
+            }
+        }
+    
+    </script>
+</body>
+</html>

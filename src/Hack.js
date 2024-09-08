@@ -7,13 +7,18 @@ function Hack() {
     <div className="header">
       <nav className="navbar">
         <h1>Learniverse</h1>
-        <a href="#">Home<span></span></a>
-        <a href="#">About<span></span></a>
-        <a href="#">Services<span></span></a>
-        <a href="#">Contact<span></span></a>
-        <button><Link to="/signup">Sign up</Link></button>
-        {/* Use Link component to route to the Login page */}
-        <button><Link to="/login">Login</Link></button>
+        <Link to="/home" style={{ textDecoration: 'none' }}>Home<span></span></Link>
+        <Link to="/about" style={{ textDecoration: 'none' }}>About<span></span></Link>
+        <Link to="/services" style={{ textDecoration: 'none' }}>Services<span></span></Link>
+        <Link to="/learn" style={{ textDecoration: 'none' }}>Learn<span></span></Link>
+        
+        {/* Use Link components to route to the Signup and Login pages */}
+        <button>
+          <Link to="/signup" style={{ textDecoration: 'none', color: 'inherit' }}>Sign up</Link>
+        </button>
+        <button>
+          <Link to="/login" style={{ textDecoration: 'none', color: 'inherit' }}>Login</Link>
+        </button>
       </nav>
     </div>
   );

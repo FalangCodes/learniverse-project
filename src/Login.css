@@ -3,6 +3,13 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
+
+    
+    background-size: cover;
+    background-position: center;
+    overflow-x:hidden;
+
+    
 }
 
 .main-heading {
@@ -30,11 +37,13 @@ body {
     width: 100%;
     max-width: 400px;
     box-sizing: border-box; /* Ensure padding is included in width */
+    margin-top: 95px;
+    margin-bottom: 0px;
 }
 
 .login-form h2 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     color: #333;
 }
 
@@ -88,7 +97,6 @@ body {
     margin: 10px 0;
 }
 
-/* Footer Styles */
 footer {
     background: rgb(106, 182, 207);
     padding: 10px;
@@ -97,9 +105,7 @@ footer {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    flex-wrap: wrap; /* Allow footer items to wrap */
 }
-
 footer a {
     color: white;
     text-decoration: none;
@@ -107,19 +113,20 @@ footer a {
     padding: 10px;
     transition: color 0.3s ease-in-out;
 }
-
-footer .left, footer .center, footer .right {
-    flex: 1 1 100%; /* Allow footer sections to grow and wrap */
-    text-align: center;
-    margin-bottom: 10px;
+footer .left {
+    text-align: left;
 }
-
+footer .center {
+    text-align: center;
+}
+footer .right {
+    text-align: right;
+}
 footer .left li, footer .center li, footer .right li {
     list-style: none;
-    padding: 5px 0;
 }
 
-/* Media Queries for Smaller Screens */
+
 @media (max-width: 768px) {
     .main-heading {
         font-size: 2em;

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hangman</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            color: #333;
+        }
+        #game-container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        #word {
+            font-size: 2em;
+            letter-spacing: 0.5em;
+            margin-bottom: 20px;
+        }
+        #letters {
+            margin-top: 20px;
+        }
+        .letter {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            background-color: #e0e0e0;
+            color: #007bff;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .letter:hover {
+            background-color: #007bff;
+            color: #fff;
+        }
+        #hint {
+            font-style: italic;
+            margin-top: 20px;
+            color: #666;
+        }
+        .winner {
+            color: #28a745;
+            font-size: 1.5em;
+        }
+        .loser {
+            color: #dc3545;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+<div id="game-container">
+    <h1>Hangman</h1>
+    <div id="word"></div>
+    <div id="letters"></div>
+    <div id="hint"></div>
+</div>
+
+    <script>
+        var word = ["variable", "data", "programming", "function", "array", "algorithm", "backend", "frontend", "cloud",
+         "database", "bug", "encryption", "firewall", "cache", "cookie", "compiler", "framework", "cybersecurity", "malware"];
+
+         var hints = ["A placeholder for data that can change during program execution.","Information processed or stored by a computer.", 
+         "Writing instructions for a computer", "A reusable block of code", "A collection of elements stored at contiguous memory locations.",
+          "A step-by-step set of operations", "The server side of a web application", 
+            "The client side of a web application", 
+            "A virtual storage space on the internet", "An organized collection of data",
+            "An error or flaw in software that causes it to behave unexpectedly", "The process of securing data",
+            "A system that prevents unauthorized access", "A storage location that holds frequently accessed data to speed up retrieval.",
+            "A small file saved by your browser to remember your preferences.",
+            "A program that translates code to machine language",
+            "A structure that provides a foundation for software",
+            "The practice of protecting systems and data",
+            "Malicious software"]
+        var randomIndex = Math.floor(Math.random() * word.length);
+        var words = word[randomIndex];
+        var hint = hints[randomIndex];
+        var guessedLetters = Array(words.length).fill("_");
+        var letters = "abcdefghijklmnopqrstuvwxyz".split("");
+       // let selectedWord = words[math.floor(math.random() * words.length)]
+
+        function updateWord() {
+            document.getElementById("word").textContent = guessedLetters.join(" ");
+        }
+
+        function updateLetters() {
+            var lettersDiv = document.getElementById("letters");
+            lettersDiv.innerHTML = "";
+            letters.forEach(function(letter) {
+                var span = document.createElement("span");
+                span.textContent = letter;
+                span.className = "letter";
+                span.onclick = guessLetter.bind(null, letter);
+                lettersDiv.appendChild(span);
+            });
+        }
+
+        function guessLetter(letter) {
+            var indices = [];
+            for(var i = 0; i < words.length; i++) {
+                if (words[i] === letter) indices.push(i);
+            }
+            indices.forEach(function(index) {
+                guessedLetters[index] = letter;
+            });
+            updateWord();
+            if (!guessedLetters.includes("_")) {
+                alert("You won! The word was: " + words);
+            }
+        }
+
+        updateWord();
+        updateLetters();
+        document.getElementById("hint").textContent = "Hint: " + hint;
+    </script>
+</body>
+</html>

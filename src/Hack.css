@@ -1,3 +1,7 @@
+.main {
+    background: #00796b;
+}
+
 nav {
     text-align: center;
     display: block;
@@ -99,7 +103,7 @@ footer .right li {
 }
 
 .hero {
-    background-image: url(images/background.png);
+    background-image: url('images/background.png');
     background-size: cover;
     background-position: center;
     background-size: 100% 300px;
@@ -112,15 +116,19 @@ footer .right li {
     color: #fff;
 }
 
-.hero h1 {
-    font-size: 48px;
+.hero h2 {
+    color: white;
+    font-size: 27px;
     margin-bottom: 10px;
+    margin-left: 10px;
 }
 
 .hero p {
-    font-size: 24px;
-    margin-bottom: 20px;
+    color: white;
+    font-size: 400px;
+    margin-bottom: 100px;
     text-align: center;
+    font-weight: bold;
 }
 
 .navbar h1 {
@@ -136,3 +144,199 @@ footer .right li {
     top: -10px;
     z-index: 100;
 }
+
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.slide-in {
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideIn 1.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Pulse Effect for the Button */
+.pulse {
+    animation: pulseEffect 2s infinite;
+}
+
+@keyframes pulseEffect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* Hero Section Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-in {
+    transform: translateX(-100%);
+    opacity: 0;
+    animation: slideIn 1.5s forwards;
+}
+
+@keyframes slideIn {
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Button Animation */
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Scroll to Learn More Section */
+.more-content {
+    padding: 50px;
+    text-align: center;
+    background-color: #f4f4f4;
+}
+
+#learn-more {
+    margin-top: 100px;
+}
+
+/* Animations for More Content */
+.text-appear {
+    opacity: 0;
+    animation: textAppear 2s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes textAppear {
+    to {
+        opacity: 1;
+    }
+}
+
+.text-slide-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 1.5s forwards;
+    animation-delay: 1s;
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Smooth Scroll */
+html {
+    scro/* Hack.css */
+
+    /* Initial state for animations */
+    .text-appear,
+    .text-slide-up {
+        opacity: 0;
+        transform: translateY(30px); /* For slide-up effect */
+        transition: opacity 0.5s ease-out, transform 0.5s ease-out; /* Smooth transition */
+    }
+    
+    /* Animation classes */
+    .text-appear {
+        opacity: 1;
+        transition: opacity 2s ease-in-out;
+    }
+    
+    .text-slide-up {
+        opacity: 1;
+        transform: translateY(0);
+        transition: transform 1.5s ease-out, opacity 1.5s ease-out;
+    }
+    
+    /* Test animation removed */
+    
+    /* Ensure smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Additional section styles */
+    .features {
+        padding: 2rem;
+        background: #f9f9f9;
+    }
+    
+    .features h2 {
+        margin-bottom: 1rem;
+    }
+    
+    .features .feature-item {
+        margin-bottom: 1.5rem;
+    }
+    
+    .testimonial {
+        padding: 2rem;
+        background: #e0f7fa;
+    }
+    
+    .testimonial h2 {
+        margin-bottom: 1rem;
+    }
+    
+    .testimonial blockquote {
+        font-style: italic;
+        border-left: 5px solid #00796b;
+        padding-left: 1rem;
+        margin-left: 0;
+    }
+    ll-behavior: smooth;
+}
+
+
+
+

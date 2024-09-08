@@ -6,22 +6,25 @@ function Footer(){
         <footer>
             <div className='left'>
                <ul>
-                    <li><a href ="#">Terms and Conditions</a></li>
+                    <li><a href ="#">Privacy Policy</a></li>
+                    <li><a href ="#">Terms of Service</a></li>
+                    <li><a href ="#">FAQs</a></li>
                     <li><a href ="#">About Us</a></li>
+                
                </ul>       
             </div>
             
             <div className='center'>
                 <ul>
-                    <li> <a href ="#">Terms and Conditions</a> </li>
-                    <li><a href ="#">About Us</a></li>
+                    <li> <a href ="#">&copy; 2024 Learniverse</a> </li>
+                   
                 </ul> 
             </div>
 
             <div className='right'>
                 <ul>
-                    <li> <a href ="#">Terms and Conditions</a> </li>
-                    <li><a href ="#">About Us</a></li>
+                    
+                    <li><a href ="#">Contact Us</a></li>
                 </ul>
             </div>
         </footer>
