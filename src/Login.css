@@ -3,8 +3,6 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f4f4f4;
-
-    
     background-size: cover;
     background-position: center;
     overflow-x:hidden;
@@ -37,7 +35,7 @@ body {
     width: 100%;
     max-width: 400px;
     box-sizing: border-box; /* Ensure padding is included in width */
-    margin-top: 95px;
+    margin-top: 15px;
     margin-bottom: 0px;
 }
 

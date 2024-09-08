@@ -1,39 +1,87 @@
-import React from "react";
-import Footer from "./Footer";
-import Hack from "./Hack";
-import './Login.css'; // Import CSS if needed
+import React, { useState } from 'react';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from './FirebaseConfig'; 
+import { getErrorMessage } from './errorMessages'; 
+import { useNavigate, Link } from 'react-router-dom';
+import './Login.css'; 
+import Header from './Header';
 
 function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState('');
+
+  const navigate = useNavigate();  // Create navigate function
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    setError(''); 
+
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      if (rememberMe) {
+        localStorage.setItem('user', JSON.stringify(user));
+      } else {
+        sessionStorage.setItem('user', JSON.stringify(user));
+      }
+
+      alert('Login successful!');
+      navigate('/games');  // Redirect to /games page
+
+    } catch (err) {
+      setError(getErrorMessage(err.code)); 
+    }
+  };
+
   return (
-
-    
-
     <div>
-      
-      <Hack />
-     
+      <Header/>
+      <header className="login-header">
+        <h1>Login</h1>
+      </header>
       <div className="login-container">
-       
-        
-        <form className="login-form">
-         
-          <h1>Log In</h1>
+        <form className="login-form" onSubmit={handleSubmit}>
+          <h2>Login</h2>
+
           <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" required />
+          <input
+            type="email"
+            id="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
 
           <label htmlFor="password">Password</label>
-          <input type="password" id="password" name="password" required />
+          <input
+            type="password"
+            id="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
-          <div className="remember">
-            <input type="checkbox" id="remember" name="remember" />
-            <label htmlFor="remember">Remember me</label>
+          <div className="remember-me">
+            <input
+              type="checkbox"
+              id="remember-me"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+            />
+            <label htmlFor="remember-me">Remember Me</label>
           </div>
 
-          <button type="submit">Log In</button>
+          {error && <p className="error-message">{error}</p>}
 
-          <p className="btn-or">or</p>
+          <button type="submit">Login</button>
 
-          <button type="button" className="confirm-btn">Log In with Email</button>
+          <p className="signup-link">
+            Don't have an account? <Link to="/signup">Sign up</Link>
+          </p>
         </form>
       </div>
     </div>
