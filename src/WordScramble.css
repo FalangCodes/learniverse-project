@@ -1,0 +1,51 @@
+.word-scramble-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 140px;
+}
+
+.scrambled-word {
+    font-size: 2em;
+    letter-spacing: 0.5em;
+    margin-bottom: 20px;
+}
+
+.guess-input {
+    font-size: 1em;
+    padding: 5px;
+    margin-right: 10px;
+}
+
+.submit-button {
+    font-size: 1em;
+    padding: 5px 10px;
+    background-color: rgb(106, 182, 207);
+    border: none;
+    cursor: pointer;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 1.2em;
+}
+
+.back-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 1.1em;
+    background-color: rgb(106, 182, 207);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.back-button:hover {
+    background-color: #0ba313;
+}

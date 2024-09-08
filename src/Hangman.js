@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate hook for navigation
 import './Hangman.css'; // Import the CSS file
 
 const Hangman = () => {
+  const navigate = useNavigate(); // Initialize the navigate function
+
   // Define words and hints arrays
   const words = [
     "variable", "data", "programming", "function", "array", "algorithm", "backend", "frontend", "cloud",
@@ -25,12 +28,20 @@ const Hangman = () => {
   const [guessedLetters, setGuessedLetters] = useState([]);
   const [remainingLetters, setRemainingLetters] = useState("abcdefghijklmnopqrstuvwxyz".split(""));
 
-  // Effect hook to select a random word and hint on mount
-  useEffect(() => {
+  // Effect hook to start the game
+  const startGame = () => {
     const randomIndex = Math.floor(Math.random() * words.length);
-    setSelectedWord(words[randomIndex]);
-    setHint(hints[randomIndex]);
-    setGuessedLetters(Array(words[randomIndex].length).fill("_"));
+    const newWord = words[randomIndex];
+    const newHint = hints[randomIndex];
+
+    setSelectedWord(newWord);
+    setHint(newHint);
+    setGuessedLetters(Array(newWord.length).fill("_"));
+    setRemainingLetters("abcdefghijklmnopqrstuvwxyz".split(""));
+  };
+
+  useEffect(() => {
+    startGame(); // Initialize the game with a random word
   }, []);
 
   // Function to handle letter guesses
@@ -51,7 +62,13 @@ const Hangman = () => {
     // Check for win
     if (!updatedGuessedLetters.includes("_")) {
       alert(`You won! The word was: ${selectedWord}`);
+      startGame(); // Start a new game after winning
     }
+  };
+
+  // Function to navigate back to GamePage.js
+  const goBackToGamePage = () => {
+    navigate('/games'); // Use the navigate function to go back to GamePage
   };
 
   return (
@@ -70,6 +87,7 @@ const Hangman = () => {
         ))}
       </div>
       <div className="hangman-hint">Hint: {hint}</div>
+      <button id="reset-button" onClick={goBackToGamePage}>Back to Game Page</button>
     </div>
   );
 };

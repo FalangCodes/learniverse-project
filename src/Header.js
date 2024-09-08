@@ -12,13 +12,7 @@ function Header() {
         <Link to="/games">Games<span></span></Link>
         <Link to="/Learn">Learn<span></span></Link>
         
-        {/* Use Link components to route to the Signup and Login pages */}
-        <button>
-          <Link to="/signup">Sign up</Link>
-        </button>
-        <button>
-          <Link to="/login">Login</Link>
-        </button>
+        
       </nav>
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Import useNavigate for navigation
 import './ITQuiz.css';
 
 const ITQuiz = () => {
@@ -10,8 +11,8 @@ const ITQuiz = () => {
         correct: "HyperText Transfer Protocol",
         wrong1: "HyperText Translation Process",
         wrong2: "HyperLink Transfer Protocol",
-        wrong3: "Hyper Transfer Text Procedure"
-      }
+        wrong3: "Hyper Transfer Text Procedure",
+      },
     },
     {
       question: "What is a firewall?",
@@ -19,17 +20,91 @@ const ITQuiz = () => {
         correct: "A security system that controls incoming and outgoing network traffic",
         wrong1: "A type of malware",
         wrong2: "A hardware for storing data",
-        wrong3: "A program that slows down computers"
-      }
+        wrong3: "A program that slows down computers",
+      },
     },
-    // Add more questions here...
+    {
+      question: "What does CPU stand for?",
+      answers: {
+        correct: "Central Processing Unit",
+        wrong1: "Central Programming Unit",
+        wrong2: "Computer Processing Unit",
+        wrong3: "Core Processing Unit",
+      },
+    },
+    {
+      question: "What is an IP address?",
+      answers: {
+        correct: "A unique address that identifies a device on the internet or a local network",
+        wrong1: "An internet protocol for websites",
+        wrong2: "A physical location of a server",
+        wrong3: "A type of malware",
+      },
+    },
+    {
+      question: "What is the purpose of RAM in a computer?",
+      answers: {
+        correct: "To temporarily store data and instructions currently in use",
+        wrong1: "To store permanent data",
+        wrong2: "To manage the computer's power supply",
+        wrong3: "To execute web applications",
+      },
+    },
+    {
+      question: "What does CSS stand for?",
+      answers: {
+        correct: "Cascading Style Sheets",
+        wrong1: "Computer Style Sheets",
+        wrong2: "Creative Style Script",
+        wrong3: "Computer System Style",
+      },
+    },
+    {
+      question: "What is phishing?",
+      answers: {
+        correct: "A fraudulent attempt to obtain sensitive information by disguising as a trustworthy entity",
+        wrong1: "A method for speeding up a network connection",
+        wrong2: "A technique used for data compression",
+        wrong3: "A programming framework for web development",
+      },
+    },
+    {
+      question: "What is the purpose of DNS?",
+      answers: {
+        correct: "To translate domain names into IP addresses",
+        wrong1: "To monitor network traffic",
+        wrong2: "To secure data transmissions",
+        wrong3: "To store web files for easy access",
+      },
+    },
+    {
+      question: "Which protocol is used for sending emails?",
+      answers: {
+        correct: "SMTP (Simple Mail Transfer Protocol)",
+        wrong1: "HTTP (HyperText Transfer Protocol)",
+        wrong2: "FTP (File Transfer Protocol)",
+        wrong3: "POP (Post Office Protocol)",
+      },
+    },
+    {
+      question: "What does GUI stand for?",
+      answers: {
+        correct: "Graphical User Interface",
+        wrong1: "General User Interface",
+        wrong2: "Generated User Input",
+        wrong3: "Global Unit Interface",
+      },
+    },
   ];
+  
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(10);
   const [timerInterval, setTimerInterval] = useState(null);
   const [result, setResult] = useState("");
+  
+  const navigate = useNavigate(); // Use useNavigate for routing
 
   // Function to start the countdown timer
   const startTimer = () => {
@@ -49,7 +124,7 @@ const ITQuiz = () => {
   // Function to display the current question
   const displayQuestion = () => {
     setResult(""); // Clear result message
-    setTimeLeft(10); // Reset timer
+    setTimeLeft(15); // Reset timer
     clearInterval(timerInterval); // Clear existing timer
     startTimer(); // Start new timer
   };
@@ -116,7 +191,10 @@ const ITQuiz = () => {
       <p className="quiz-timer">Time Left: {timeLeft}</p>
       <p className="quiz-result">{result}</p>
       {result.includes("Quiz Completed!") && (
-        <button onClick={restartQuiz}>Restart Quiz</button>
+        <>
+          <button onClick={restartQuiz}>Restart Quiz</button>
+          <button onClick={() => navigate('/games')}>Back to Games</button> {/* Back to Games button */}
+        </>
       )}
     </div>
   );

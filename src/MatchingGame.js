@@ -1,9 +1,24 @@
-// MatchingGame.jsx
 import React, { useState } from 'react';
-import './MatchingGame.css';
+import './MatchingGame.css'; // Make sure to add the necessary CSS
 
 const MatchingGame = () => {
     const [matches, setMatches] = useState({});
+    const [result, setResult] = useState('');
+
+    const terms = [
+        { id: 'term1', text: 'Firewall' },
+        { id: 'term2', text: 'Algorithm' },
+        { id: 'term3', text: 'Cache' },
+    ];
+
+    const definitions = [
+        { id: 'def1', text: 'Protects network' },
+        { id: 'def2', text: 'Set of rules for calculations' },
+        { id: 'def3', text: 'Temporary storage for fast data access' },
+    ];
+
+    // Shuffle terms on initial load
+    const shuffledTerms = [...terms].sort(() => 0.5 - Math.random());
 
     const handleDragStart = (e) => {
         e.dataTransfer.setData("text", e.target.id);
@@ -14,79 +29,78 @@ const MatchingGame = () => {
         const termId = e.dataTransfer.getData("text");
         const defId = e.target.id;
 
-        setMatches((prevMatches) => ({
-            ...prevMatches,
-            [defId]: termId,
-        }));
+        if (!termId || !defId) return;
+
+        setMatches((prevMatches) => {
+            const updatedMatches = {
+                ...prevMatches,
+                [defId]: termId,
+            };
+
+            checkMatch(defId, termId);
+
+            return updatedMatches;
+        });
     };
 
     const handleDragOver = (e) => {
         e.preventDefault();
     };
 
-    const checkMatch = () => {
+    const checkMatch = (defId, termId) => {
         const correctMatches = {
             def1: 'term1',
             def2: 'term2',
             def3: 'term3',
         };
 
-        return Object.keys(correctMatches).every(defId => 
-            matches[defId] === correctMatches[defId]
-        );
+        if (correctMatches[defId] === termId) {
+            setResult("Correct match!");
+        } else {
+            setResult("Wrong match, try again!");
+        }
+    };
+
+    const resetGame = () => {
+        setMatches({});
+        setResult('');
     };
 
     return (
         <div id="matching-game">
             <div className="terms">
-                <p
-                    draggable
-                    onDragStart={handleDragStart}
-                    id="term1"
-                >
-                    Firewall
-                </p>
-                <p
-                    draggable
-                    onDragStart={handleDragStart}
-                    id="term2"
-                >
-                    Algorithm
-                </p>
-                <p
-                    draggable
-                    onDragStart={handleDragStart}
-                    id="term3"
-                >
-                    Cache
-                </p>
+                {shuffledTerms.map(term => (
+                    <p
+                        key={term.id}
+                        id={term.id}
+                        draggable
+                        onDragStart={handleDragStart}
+                        className="draggable-term"
+                    >
+                        {term.text}
+                    </p>
+                ))}
             </div>
+
             <div className="definitions">
-                <p
-                    id="def1"
-                    onDrop={handleDrop}
-                    onDragOver={handleDragOver}
-                >
-                    Protects network
-                </p>
-                <p
-                    id="def2"
-                    onDrop={handleDrop}
-                    onDragOver={handleDragOver}
-                >
-                    Set of rules for calculations
-                </p>
-                <p
-                    id="def3"
-                    onDrop={handleDrop}
-                    onDragOver={handleDragOver}
-                >
-                    Temporary storage for fast data access
-                </p>
+                {definitions.map(def => (
+                    <p
+                        key={def.id}
+                        id={def.id}
+                        onDrop={handleDrop}
+                        onDragOver={handleDragOver}
+                        className={`definition-box ${matches[def.id] ? 'filled' : ''}`}
+                    >
+                        {def.text}
+                    </p>
+                ))}
             </div>
-            <p id="result">
-                {checkMatch() ? "Correct match!" : "Wrong match, try again!"}
+
+            <p id="result" className={`result ${result.includes('Correct') ? 'correct' : 'incorrect'}`}>
+                {result || "Make your match!"}
             </p>
+
+            <button className="reset-button" onClick={resetGame}>Reset Game</button>
         </div>
     );
 };

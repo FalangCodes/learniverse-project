@@ -17,6 +17,7 @@ import GamePage from './GamePage'
 import ITQuiz from './ITQuiz'
 import PythonQuiz from './PythonQuiz'
 import MatchingGame from './MatchingGame'
+import WordScramble from './WordScramblePuzzle'
 
 
 function App() {
@@ -41,6 +42,7 @@ function App() {
         <Route path="/g-itgame" element={<ITQuiz />} />  
         <Route path="/g-python" element={<PythonQuiz />} /> 
         <Route path="/g-matching-game" element={<MatchingGame />} /> 
+        <Route path="/g-word-scramble" element={<WordScramble />} /> 
       </Routes>
     </Router>
   );

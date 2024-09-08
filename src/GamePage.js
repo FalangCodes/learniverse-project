@@ -19,10 +19,13 @@ function GamePage() {
                         IT Quiz
                     </Link>  
                     <Link to="/g-python" className="game-card">
-                        Quiz
+                        Python Quiz
                     </Link>    
                     <Link to="/g-matching-game" className="game-card">
                         Matching Game
+                    </Link>
+                    <Link to="/g-word-scramble" className="game-card">
+                        Word Scramble
                     </Link>
                 </div>
             </div>
