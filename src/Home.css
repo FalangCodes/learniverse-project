@@ -1,0 +1,207 @@
+/* General Hero Section */
+.hero {
+    background-image: url('images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-size: 100% 300px;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    flex-direction: column; /* Ensure text and button are stacked vertically */
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+    margin-left: 10px;
+}
+
+.hero p {
+    font-size: 40px;
+    margin-bottom: 100px;
+    font-weight: bold;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-in {
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideIn 1.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Pulse Effect */
+.pulse {
+    animation: pulseEffect 2s infinite;
+}
+
+@keyframes pulseEffect {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Features Section */
+.features {
+    padding: 2rem;
+    background: #f9f9f9;
+}
+
+.features h2 {
+    margin-bottom: 1rem;
+}
+
+.features .feature-item {
+    margin-bottom: 1.5rem;
+}
+
+/* Testimonial Section */
+.testimonial {
+    padding: 2rem;
+    background: #e0f7fa;
+}
+
+.testimonial h2 {
+    margin-bottom: 1rem;
+}
+
+.testimonial blockquote {
+    font-style: italic;
+    border-left: 5px solid #00796b;
+    padding-left: 1rem;
+    margin-left: 0;
+}
+
+/* Button Animation */
+.pulse {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    /* Hero Section */
+    .hero p {
+        font-size: 35px; /* Adjust font size on medium screens */
+        margin-bottom: 50px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    /* Features Section */
+    .features .feature-item {
+        margin-bottom: 1rem;
+    }
+
+    .testimonial blockquote {
+        font-size: 1rem;
+        padding-left: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Hero Section */
+    .hero p {
+        font-size: 30px; /* Adjust font size for small screens */
+        margin-bottom: 40px;
+    }
+
+    .hero h2 {
+        font-size: 22px;
+        margin-left: 5px;
+    }
+
+    /* Features Section */
+    .features {
+        padding: 1.5rem;
+    }
+
+    .features .feature-item {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Testimonial Section */
+    .testimonial blockquote {
+        font-size: 0.9rem;
+    }
+
+    /* Button */
+    .cta-btn {
+        font-size: 1em;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Hero Section */
+    .hero p {
+        font-size: 24px; /* Adjust font size for very small screens */
+        margin-bottom: 30px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    /* Features Section */
+    .features {
+        padding: 1rem;
+    }
+
+    .features .feature-item {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Testimonial Section */
+    .testimonial blockquote {
+        font-size: 0.8rem;
+    }
+
+    /* Button */
+    .cta-btn {
+        font-size: 0.9em;
+        padding: 8px 16px;
+    }
+}

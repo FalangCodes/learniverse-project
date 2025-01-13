@@ -1,6 +1,6 @@
 import React from "react";
 import './GamePage.css'; // Updated to match the component's name
-import Header from "../Header";
+import Header from "../Navbar";
 import { Link } from 'react-router-dom';
 import Footer from "../Footer";
 

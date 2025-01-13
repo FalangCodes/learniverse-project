@@ -1,6 +1,7 @@
 import React from "react";
 import CourseTemplate from "./CourseTemplate"; // Import the template
 import Flashcard from "./Flashcard"; // Import the flashcard component
+import './CourseTemplate.css'
 
 function Entrepreneurship() {
     // Sample flashcard data

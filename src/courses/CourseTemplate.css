@@ -1,6 +1,56 @@
+/* Course Container */
+.course-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Flashcards Container */
 .flashcards-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: center; /* Center cards */
+    gap: 20px; /* Space between cards */
     margin-top: 20px;
+}
+
+/* Flashcard Item */
+.flashcard {
+    flex: 1 1 calc(25% - 20px); /* Default: 4 cards per row */
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flashcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Breakpoints */
+
+/* Medium screens (Tablets, ~1024px) */
+@media (max-width: 1024px) {
+    .flashcard {
+        flex: 1 1 calc(33.333% - 20px); /* 3 cards per row */
+    }
+}
+
+/* Small screens (Phones, ~768px) */
+@media (max-width: 768px) {
+    .flashcard {
+        flex: 1 1 calc(50% - 20px); /* 2 cards per row */
+    }
+}
+
+/* Extra small screens (~480px) */
+@media (max-width: 480px) {
+    .flashcard {
+        flex: 1 1 calc(100% - 20px); /* 1 card per row */
+    }
 }

@@ -1,38 +1,37 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom'; 
-import './Hack.css';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import './Navbar.css';
 
-function Navbar() {
-  const navigate = useNavigate(); 
+function Header() {
+  const [menuActive, setMenuActive] = useState(false);
 
-  const handleProtectedClick = (path) => {
-    // Add your user authentication logic here
-    const user = false; // Replace with actual user check
-    if (user) {
-      navigate(path); 
-    } else {
-      navigate('/login'); 
-    }
+  const toggleMenu = () => {
+    setMenuActive(!menuActive);
   };
 
   return (
     <div className="header">
       <nav className="navbar">
+        {/* Hamburger Menu */}
+        <div className="hamburger-menu" onClick={toggleMenu}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        {/* Logo (h1) */}
         <h1>Learniverse</h1>
-        <Link to="/home" style={{ textDecoration: 'none' }}>Home<span></span></Link>
-        <Link to="/about" style={{ textDecoration: 'none' }}>About<span></span></Link>
-        <Link to="/games" style={{ textDecoration: 'none' }}>Games<span></span></Link>
-        <Link to="/learn" style={{ textDecoration: 'none' }}>Learn<span></span></Link>
-        
-        <button onClick={() => handleProtectedClick('/signup')}>
-          Sign up
-        </button>
-        <button onClick={() => handleProtectedClick('/login')}>
-          Login
-        </button>
+
+        {/* Navbar Links */}
+        <div className={`navbar-links ${menuActive ? 'active' : ''}`}>
+          <Link to="/home">Home<span></span></Link>
+          <Link to="/about">About<span></span></Link>
+          <Link to="/games">Games<span></span></Link>
+          <Link to="/learn">Learn<span></span></Link>
+        </div>
       </nav>
     </div>
   );
 }
 
-export default Navbar;
+export default Header;

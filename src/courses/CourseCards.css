@@ -1,0 +1,79 @@
+.body-container {
+  padding-top: 80px; /* Adjust padding to avoid overlap with header */
+  text-align: center;
+}
+
+.body-container h2 {
+  color: rgb(20, 168, 168);
+  margin-bottom: 20px;
+}
+
+/* Styling for the courses grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Ensure 3 columns by default */
+  gap: 20px; /* Space between the cards */
+  justify-items: center; /* Center the cards */
+  padding: 0 20px; /* Add padding for smaller screens */
+  max-width: 1200px; /* Limit max-width to avoid excessive space on large screens */
+  margin: 0 auto; /* Center the grid horizontally */
+}
+
+/* Styling for each course card */
+.course-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Make cards responsive */
+  height: 200px;
+  background-color: rgb(106, 182, 207);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  background-color: rgb(63, 189, 100);
+}
+
+/* Header styling */
+.header {
+  position: fixed; /* Fix the header at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgb(106, 182, 207);
+  z-index: 1000; /* Ensure header is above other content */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional: Adds a shadow to distinguish it */
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr); /* Two cards per row on medium screens */
+  }
+
+  .course-card {
+    height: 180px; /* Slightly reduce card height for smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .body-container h2 {
+    font-size: 1.5rem; /* Adjust heading size for small screens */
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr; /* One card per row on small screens */
+  }
+
+  .course-card {
+    height: 150px; /* Further reduce card height for very small screens */
+    font-size: 1rem; /* Adjust font size */
+  }
+}

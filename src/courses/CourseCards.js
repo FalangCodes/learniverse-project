@@ -1,14 +1,13 @@
 import React from "react";
-import './InsideCourse.css'; // Import the CSS file
-import Header from "../Header"; // Ensure correct import
+import './CourseCards.css'; // Import the CSS file
+import Header from "../Navbar"; // Ensure correct import
 import { Link } from "react-router-dom"; // Import Link for navigation
 
-function InsideCourse() {
+function CourseCards() {
     return (
         <div>
             <Header />
             <div className="body-container">
-                <br/><br/>
                 <h2>What would you like to learn?</h2>
                 <br/><br/>
                 <div className="courses-grid">
@@ -37,4 +36,4 @@ function InsideCourse() {
     );
 }
 
-export default InsideCourse;
+export default CourseCards;

@@ -1,22 +1,11 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom'; 
-import './Hack.css';
+import './Home.css';
 import Hack from './Navbar';
 import Footer from './Footer';
 
 function Home() {
   const navigate = useNavigate(); 
-
-  const handleButtonClick = () => {
-    // Here you can check authentication status, for example
-    const isAuthenticated = false; // Replace this with actual authentication check
-
-    if (isAuthenticated) {
-      navigate('/games'); // Navigate to /games if authenticated
-    } else {
-      navigate('/login'); // Navigate to /login if not authenticated
-    }
-  };
 
   return (
     <div className="main">

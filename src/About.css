@@ -7,3 +7,20 @@
 .about p {
     color: rgb(19, 17, 17) ;
 }
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .about p{
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    p, li {
+        font-size: 1rem;
+    }
+
+
+}

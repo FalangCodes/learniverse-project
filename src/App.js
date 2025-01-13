@@ -2,9 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './Navbar'; 
 import Home from './Home';
-import Login from './Login';
-import Signup from './Signup';
-import InsideCourse from './games/InsideCourse';
+import InsideCourse from './courses/CourseCards';
 import About from './About';
 import Java from './courses/Java';
 import DataScience from './courses/DataScience';
@@ -26,8 +24,6 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
         <Route path="/learn" element={<InsideCourse />} />
         <Route path="/about" element={<About />} />
         <Route path="/games" element={<GamePage />} />
