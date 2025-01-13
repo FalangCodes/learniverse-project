@@ -1,13 +1,12 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // Import useNavigate
+import { Link, useNavigate } from 'react-router-dom'; 
 import './Hack.css';
 import Hack from './Hack';
 import Footer from './Footer';
 
 function Home() {
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate(); 
 
-  // Example function to handle login and sign up buttons
   const handleButtonClick = () => {
     // Here you can check authentication status, for example
     const isAuthenticated = false; // Replace this with actual authentication check

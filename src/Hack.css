@@ -1,5 +1,6 @@
 .main {
     background: #00796b;
+    width: 100%;
 }
 
 nav {
@@ -8,7 +9,6 @@ nav {
     background: rgb(106, 182, 207);
     padding: 4vh;
     position: fixed;
-    width: 100%;
 }
 
 nav a {
