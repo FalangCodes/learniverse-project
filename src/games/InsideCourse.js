@@ -1,6 +1,6 @@
 import React from "react";
 import './InsideCourse.css'; // Import the CSS file
-import Header from "./Header"; // Ensure correct import
+import Header from "../Header"; // Ensure correct import
 import { Link } from "react-router-dom"; // Import Link for navigation
 
 function InsideCourse() {

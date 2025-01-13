@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom'; 
 import './Hack.css';
 
-function Hack() {
+function Navbar() {
   const navigate = useNavigate(); 
 
   const handleProtectedClick = (path) => {
@@ -35,4 +35,4 @@ function Hack() {
   );
 }
 
-export default Hack;
+export default Navbar;

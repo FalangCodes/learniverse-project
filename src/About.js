@@ -1,6 +1,6 @@
 import React from "react";
 import Footer from "./Footer";
-import Hack from "./Hack";
+import Hack from "./Navbar";
 /*import './Hack.css';*/
 import './About.css';
 

@@ -1,30 +1,30 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Hack from './Hack'; // Import Hack component
+import Navbar from './Navbar'; 
 import Home from './Home';
 import Login from './Login';
 import Signup from './Signup';
-import InsideCourse from './InsideCourse';
+import InsideCourse from './games/InsideCourse';
 import About from './About';
-import Java from  './modules/Java'
-import DataScience from  './modules/DataScience'
-import Entrepreneurship from  './modules/Entrepreneurship'
-import MachineLearning from  './modules/MachineLearning'
-import Python from  './modules/Python'
-import IT from  './modules/IT'
-import Hangman from './Hangman'
-import GamePage from './GamePage'
-import ITQuiz from './ITQuiz'
-import PythonQuiz from './PythonQuiz'
-import MatchingGame from './MatchingGame'
-import WordScramble from './WordScramblePuzzle'
-
+import Java from './courses/Java';
+import DataScience from './courses/DataScience';
+import Entrepreneurship from './courses/Entrepreneurship';
+import MachineLearning from './courses/MachineLearning';
+import Python from './courses/Python';
+import IT from './courses/IT';
+import Hangman from './games/Hangman';
+import GamePage from './games/GamePage';
+import ITQuiz from './games/ITQuiz';
+import PythonQuiz from './games/PythonQuiz';
+import MatchingGame from './games/MatchingGame';
+import WordScramble from './games/WordScramblePuzzle';
 
 function App() {
   return (
     <Router>
+      <Navbar />
       <Routes>
-        <Route path="/" element={<Hack />} />
+        <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
@@ -37,12 +37,11 @@ function App() {
         <Route path="/machine-learning" element={<MachineLearning />} />
         <Route path="/python" element={<Python />} />
         <Route path="/java" element={<Java />} />
-        <Route path="/games" element={<GamePage />} />
-        <Route path="/g-hangman" element={<Hangman />} />  
-        <Route path="/g-itgame" element={<ITQuiz />} />  
-        <Route path="/g-python" element={<PythonQuiz />} /> 
-        <Route path="/g-matching-game" element={<MatchingGame />} /> 
-        <Route path="/g-word-scramble" element={<WordScramble />} /> 
+        <Route path="/g-hangman" element={<Hangman />} />
+        <Route path="/g-itgame" element={<ITQuiz />} />
+        <Route path="/g-python" element={<PythonQuiz />} />
+        <Route path="/g-matching-game" element={<MatchingGame />} />
+        <Route path="/g-word-scramble" element={<WordScramble />} />
       </Routes>
     </Router>
   );
