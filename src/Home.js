@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import './Home.css';
 import Hack from './Navbar';
 import Footer from './Footer';
+import { Link } from 'react-router-dom';
 
 function Home() {
   const [testimonialIndex, setTestimonialIndex] = useState(0);  // Track the current testimonial index
