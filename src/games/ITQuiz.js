@@ -171,7 +171,7 @@ const ITQuiz = () => {
 
   useEffect(() => {
     displayQuestion();
-  }, []);
+  }, [displayQuestion]);
 
   const currentQuestion = questions[currentQuestionIndex];
 

@@ -42,7 +42,7 @@ const Hangman = () => {
 
   useEffect(() => {
     startGame(); // Initialize the game with a random word
-  }, []);
+  }, [startGame]);
 
   // Function to handle letter guesses
   const guessLetter = (letter) => {

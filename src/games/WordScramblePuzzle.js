@@ -12,7 +12,7 @@ const WordScramble = () => {
 
     useEffect(() => {
         generateNewWord();
-    }, []);
+    }, [generateNewWord]);
 
     const scrambleWord = (word) => {
         return word.split('').sort(() => 0.5 - Math.random()).join('');

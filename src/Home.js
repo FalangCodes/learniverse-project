@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; 
 import './Home.css';
 import Hack from './Navbar';
 import Footer from './Footer';
@@ -27,7 +26,7 @@ function Home() {
     }, 10000);  // Change testimonial every 10 seconds
 
     return () => clearInterval(interval);  // Clean up interval on component unmount
-  }, []);
+  }, [testimonials.length]);
 
   return (
     <div className="main">
