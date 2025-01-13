@@ -1,0 +1,20 @@
+/* Add specific styles only to privacy-policy */
+.privacy-policy {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+  }
+  
+  .privacy-policy .content {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 50px;
+  }
+  
+   .privacy-policy p {
+    margin: 0;
+    padding: 0;
+  }
+  

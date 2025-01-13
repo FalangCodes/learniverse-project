@@ -16,6 +16,9 @@ import ITQuiz from './games/ITQuiz';
 import PythonQuiz from './games/PythonQuiz';
 import MatchingGame from './games/MatchingGame';
 import WordScramble from './games/WordScramblePuzzle';
+import FAQs from './FAQs';
+import TermsOfService from './TermsOfService';
+import PrivacyPolicy from './PrivacyPolicy';
 
 function App() {
   return (
@@ -38,6 +41,9 @@ function App() {
         <Route path="/g-python" element={<PythonQuiz />} />
         <Route path="/g-matching-game" element={<MatchingGame />} />
         <Route path="/g-word-scramble" element={<WordScramble />} />
+        <Route path="/faqs" element={<FAQs />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
     </Router>
   );

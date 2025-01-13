@@ -1,21 +1,22 @@
 import React from 'react';
 import './Footer.css';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 function Footer() {
   return (
     <footer>
       <div className="left">
         <ul>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">FAQs</a></li>
+          <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+          <li><Link to="/terms-of-service">Terms of Service</Link></li>
+          <li><Link to="/faqs">FAQs</Link></li>
         </ul>
       </div>
 
       <div className="center">
         <ul>
-          <li><a href="#">© 2024 Learniverse</a></li>
+          <li>© 2024 Learniverse</li>
         </ul>
       </div>
 

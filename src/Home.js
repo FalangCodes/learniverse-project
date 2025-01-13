@@ -1,11 +1,33 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom'; 
 import './Home.css';
 import Hack from './Navbar';
 import Footer from './Footer';
 
 function Home() {
-  const navigate = useNavigate(); 
+  const [testimonialIndex, setTestimonialIndex] = useState(0);  // Track the current testimonial index
+  const testimonials = [
+    { quote: '"Learniverse transformed the way I learn. The gamified elements keep me motivated and engaged!"', author: "- Alex J." },
+    { quote: '"A game-changer! I never thought learning could be so fun and interactive!"', author: "- Sarah T." },
+    { quote: '"I love the community aspect. It makes learning feel more collaborative and exciting!"', author: "- John D." },
+    { quote: '"This platform is the future of learning. Highly recommend it to anyone!"', author: "- Maria K." },
+    { quote: '"The personalized learning paths helped me stay on track and reach my goals faster!"', author: "- David B." },
+  ];
+
+  // Randomize the testimonials when the component mounts
+  useEffect(() => {
+    const randomIndex = Math.floor(Math.random() * testimonials.length);
+    setTestimonialIndex(randomIndex);  // Set the starting index randomly
+
+    const interval = setInterval(() => {
+      setTestimonialIndex(prevIndex => {
+        const nextIndex = (prevIndex + 1) % testimonials.length;
+        return nextIndex;
+      });
+    }, 10000);  // Change testimonial every 10 seconds
+
+    return () => clearInterval(interval);  // Clean up interval on component unmount
+  }, []);
 
   return (
     <div className="main">
@@ -41,8 +63,8 @@ function Home() {
       <section className="testimonial">
         <h2 className="fade-in">What Our Users Say</h2>
         <blockquote className="slide-in">
-          <p>"Learniverse transformed the way I learn. The gamified elements keep me motivated and engaged!"</p>
-          <footer>- Alex J.</footer>
+          <p>{testimonials[testimonialIndex].quote}</p>
+          <footer>{testimonials[testimonialIndex].author}</footer>
         </blockquote>
       </section>
 
