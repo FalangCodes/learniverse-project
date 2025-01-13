@@ -1,13 +1,13 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom'; 
-import { AuthContext } from './AuthContext'; 
 import './Hack.css';
 
 function Hack() {
-  const { user } = useContext(AuthContext); 
   const navigate = useNavigate(); 
 
   const handleProtectedClick = (path) => {
+    // Add your user authentication logic here
+    const user = false; // Replace with actual user check
     if (user) {
       navigate(path); 
     } else {

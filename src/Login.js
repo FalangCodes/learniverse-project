@@ -1,7 +1,4 @@
 import React, { useState } from 'react';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { auth } from './FirebaseConfig'; 
-import { getErrorMessage } from './errorMessages'; 
 import { useNavigate, Link } from 'react-router-dom';
 import './Login.css'; 
 import Header from './Header';
@@ -11,35 +8,18 @@ function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  const navigate = useNavigate();  // Create navigate function
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-
-    setError(''); 
-
-    try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-
-      if (rememberMe) {
-        localStorage.setItem('user', JSON.stringify(user));
-      } else {
-        sessionStorage.setItem('user', JSON.stringify(user));
-      }
-
-      alert('Login successful!');
-      navigate('/games');  // Redirect to /games page
-
-    } catch (err) {
-      setError(getErrorMessage(err.code)); 
-    }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Add your form submission logic here
+    setError('');
+    // Navigate or handle login logic
   };
 
   return (
     <div>
-      <Header/>
+      <Header />
       <header className="login-header">
         <h1>Login</h1>
       </header>

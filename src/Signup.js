@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { ref, set } from 'firebase/database';
-import { auth, database } from './FirebaseConfig';
 import './Signup.css';
 import { Link } from 'react-router-dom';
-import { getErrorMessage } from './errorMessages';
 import Header from './Header';
-import { useNavigate } from 'react-router-dom';  // Import useNavigate
+import { useNavigate } from 'react-router-dom';
 
 function Signup() {
   const [firstName, setFirstName] = useState('');
@@ -15,13 +11,12 @@ function Signup() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [points, setPoints] = useState(0);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [error, setError] = useState('');
 
-  const navigate = useNavigate();  // Create navigate function
+  const navigate = useNavigate();
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     if (password !== confirmPassword) {
@@ -34,32 +29,18 @@ function Signup() {
       return;
     }
 
+    // Replace this logic with your signup backend logic
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
-
-      // Save user data under "students" node in the database
-      const studentRef = ref(database, `users/${user.uid}`);
-
-      await set(studentRef, {
-        firstName,
-        lastName,
-        phone,
-        email,
-        points,
-      });
-
       alert('Signup successful!');
-      navigate('/login');  // Redirect to /login page
-
+      navigate('/login');
     } catch (err) {
-      setError(getErrorMessage(err.code));
+      setError('An error occurred during signup. Please try again.');
     }
   };
 
   return (
     <div>
-      <Header/>
+      <Header />
       <div className="signup-container">
         <form className="signup-form" onSubmit={handleSubmit}>
           <h2>Sign Up</h2>
